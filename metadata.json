@@ -1,0 +1,8 @@
+{
+  "name": "Alexander & Victoria — Wedding Invitation",
+  "description": "Scrollable mobile and iOS wedding invitation for December 29, 2026, featuring a live countdown timer, December 2026 wedding calendar, day program, church ceremony venue, and reception venue details.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
