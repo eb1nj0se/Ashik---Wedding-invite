@@ -16,7 +16,8 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 4.5rem;
+    scroll-padding-top: 3.75rem;
+    scroll-snap-type: y proximity;
     -webkit-text-size-adjust: 100%;
     font-family: var(--font-sans);
     background-color: #FAF5F2;
@@ -29,6 +30,11 @@
     padding-right: env(safe-area-inset-right);
     padding-bottom: env(safe-area-inset-bottom);
   }
+}
+
+.invitation-card-snap {
+  scroll-snap-align: start;
+  scroll-margin-top: 3.5rem;
 }
 
 .font-display {
@@ -44,5 +50,6 @@
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+    scroll-snap-type: none;
   }
 }

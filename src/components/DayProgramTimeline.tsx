@@ -2,7 +2,7 @@ import { Clock, Heart, Music, Sparkles, Utensils, Wine } from 'lucide-react';
 import { motion } from 'motion/react';
 import { WEDDING_CONFIG, type ScheduleItem } from '../data/weddingConfig';
 import { BotanicalSprigDivider } from './BotanicalMotifs';
-import { EDITORIAL_EASE, ScrollReveal } from './ScrollReveal';
+import { EDITORIAL_EASE, GlidingCardSection, ScrollReveal } from './ScrollReveal';
 
 function TimelineIcon({ type }: { type: ScheduleItem['icon'] }) {
   const iconProps = { className: 'w-5 h-5 text-white', strokeWidth: 1.6, 'aria-hidden': true as const };
@@ -25,10 +25,10 @@ function TimelineIcon({ type }: { type: ScheduleItem['icon'] }) {
 
 export function DayProgramTimeline() {
   return (
-    <section
+    <GlidingCardSection
       id="program"
-      aria-labelledby="program-heading"
-      className="py-16 sm:py-20 px-5 sm:px-8 bg-[#F4EAE6]/65 border-y border-[#EADED9]"
+      ariaLabelledBy="program-heading"
+      className="py-16 sm:py-20 px-5 sm:px-8 bg-[#F4EAE6] rounded-t-[28px] sm:rounded-t-[36px] border-t border-[#E6D7D1] shadow-[0_-12px_32px_-22px_rgba(58,44,46,0.16)]"
     >
       <div className="mx-auto max-w-3xl">
         <ScrollReveal className="text-center">
@@ -89,6 +89,6 @@ export function DayProgramTimeline() {
           </div>
         </ol>
       </div>
-    </section>
+    </GlidingCardSection>
   );
 }

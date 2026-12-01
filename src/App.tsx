@@ -9,7 +9,7 @@ import {
 import { CountdownTimer } from './components/CountdownTimer';
 import { DayProgramTimeline } from './components/DayProgramTimeline';
 import { DressCodeAndContacts } from './components/DressCodeAndContacts';
-import { ScrollProgressBar, ScrollReveal } from './components/ScrollReveal';
+import { GlidingCardSection, ScrollProgressBar, ScrollReveal } from './components/ScrollReveal';
 import { VenuesShowcase } from './components/VenuesShowcase';
 import { WeddingCalendar } from './components/WeddingCalendar';
 import { WEDDING_CONFIG } from './data/weddingConfig';
@@ -65,7 +65,11 @@ export default function App() {
 
         <main>
           {/* HERO SECTION — Mobile edge-to-edge editorial flow & Desktop balanced 2-column spread */}
-          <section aria-label="Wedding invitation cover" className="relative overflow-hidden">
+          <GlidingCardSection
+            isFirstCard
+            ariaLabel="Wedding invitation cover"
+            className="overflow-hidden bg-[#FAF5F2]"
+          >
             <div className="mx-auto max-w-6xl lg:px-8 lg:py-12">
               <div className="grid grid-cols-1 lg:grid-cols-12 lg:gap-12 items-stretch">
                 {/* Couple Portrait with curved gold wave cutout */}
@@ -152,13 +156,13 @@ export default function App() {
                 </div>
               </div>
             </div>
-          </section>
+          </GlidingCardSection>
 
           {/* WELCOME LETTER & RINGS BOUQUET SECTION */}
-          <section
+          <GlidingCardSection
             id="story"
-            aria-labelledby="welcome-heading"
-            className="relative py-14 sm:py-20 px-5 sm:px-8 bg-[#F4EAE6]/55 border-y border-[#EADED9]"
+            ariaLabelledBy="welcome-heading"
+            className="py-14 sm:py-20 px-5 sm:px-8 bg-[#F4EAE6] rounded-t-[28px] sm:rounded-t-[36px] border-t border-[#E6D7D1] shadow-[0_-12px_32px_-22px_rgba(58,44,46,0.16)]"
           >
             <div className="mx-auto max-w-5xl grid grid-cols-1 lg:grid-cols-12 gap-9 lg:gap-12 items-center">
               {/* Hands & Rings Editorial Photograph */}
@@ -211,7 +215,7 @@ export default function App() {
                 </div>
               </ScrollReveal>
             </div>
-          </section>
+          </GlidingCardSection>
 
           {/* DECEMBER 2026 CALENDAR SHOWING 29 DEC 2026 */}
           <WeddingCalendar />
@@ -227,7 +231,7 @@ export default function App() {
         </main>
 
         {/* WARM CLOSING FOOTER */}
-        <footer className="relative overflow-hidden border-t border-[#E8DCD7] bg-[#FAF5F2] py-14 sm:py-16 px-5 sm:px-8 text-center">
+        <footer className="invitation-card-snap relative overflow-hidden rounded-t-[28px] sm:rounded-t-[36px] border-t border-[#E8DCD7] bg-[#FAF5F2] shadow-[0_-12px_32px_-22px_rgba(58,44,46,0.14)] py-14 sm:py-16 px-5 sm:px-8 text-center">
           <BotanicalWatercolorAccent className="hidden sm:block absolute -bottom-10 -left-10 w-44 rotate-12 opacity-75" />
           <BotanicalWatercolorAccent className="hidden sm:block absolute -bottom-10 -right-10 w-44 -scale-x-100 -rotate-12 opacity-75" />
 

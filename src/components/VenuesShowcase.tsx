@@ -8,7 +8,7 @@ import {
   CurvedWaveOverlay,
   ResilientWeddingPhoto,
 } from './BotanicalMotifs';
-import { EDITORIAL_EASE, ScrollReveal } from './ScrollReveal';
+import { EDITORIAL_EASE, GlidingCardSection, ScrollReveal } from './ScrollReveal';
 
 type VenueFilter = 'all' | 'church' | 'reception';
 
@@ -47,10 +47,10 @@ export function VenuesShowcase() {
   }
 
   return (
-    <section
+    <GlidingCardSection
       id="venues"
-      aria-labelledby="venues-heading"
-      className="py-16 sm:py-20 px-5 sm:px-8"
+      ariaLabelledBy="venues-heading"
+      className="py-16 sm:py-20 px-5 sm:px-8 bg-[#FAF5F2] rounded-t-[28px] sm:rounded-t-[36px] border-t border-[#EADED9]/90 shadow-[0_-12px_32px_-22px_rgba(58,44,46,0.16)]"
     >
       <div className="mx-auto max-w-5xl">
         <ScrollReveal className="text-center">
@@ -125,7 +125,7 @@ export function VenuesShowcase() {
                   delay: index * 0.12,
                   ease: EDITORIAL_EASE,
                 }}
-                className="flex flex-col overflow-hidden rounded-2xl border border-[#E6D9D4] bg-[#FFFDFB]"
+                className="invitation-card-snap flex flex-col overflow-hidden rounded-2xl border border-[#E6D9D4] bg-[#FFFDFB]"
               >
                 <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#EFE4DF]">
                   <ResilientWeddingPhoto
@@ -225,6 +225,6 @@ export function VenuesShowcase() {
           </div>
         </ScrollReveal>
       </div>
-    </section>
+    </GlidingCardSection>
   );
 }

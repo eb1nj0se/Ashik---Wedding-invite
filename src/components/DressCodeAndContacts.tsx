@@ -2,17 +2,17 @@ import { useState } from 'react';
 import { motion } from 'motion/react';
 import { WEDDING_CONFIG } from '../data/weddingConfig';
 import { BotanicalSprigDivider } from './BotanicalMotifs';
-import { EDITORIAL_EASE, ScrollReveal } from './ScrollReveal';
+import { EDITORIAL_EASE, GlidingCardSection, ScrollReveal } from './ScrollReveal';
 
 export function DressCodeAndContacts() {
   const [selectedSwatchIndex, setSelectedSwatchIndex] = useState<number>(2);
   const selectedSwatch = WEDDING_CONFIG.dressCode.swatches[selectedSwatchIndex];
 
   return (
-    <section
+    <GlidingCardSection
       id="details"
-      aria-labelledby="details-heading"
-      className="py-16 sm:py-20 px-5 sm:px-8 bg-[#F4EAE6]/60 border-t border-[#EADED9]"
+      ariaLabelledBy="details-heading"
+      className="py-16 sm:py-20 px-5 sm:px-8 bg-[#F4EAE6] rounded-t-[28px] sm:rounded-t-[36px] border-t border-[#E6D7D1] shadow-[0_-12px_32px_-22px_rgba(58,44,46,0.16)]"
     >
       <div className="mx-auto max-w-2xl text-center">
         <ScrollReveal>
@@ -88,6 +88,6 @@ export function DressCodeAndContacts() {
           </motion.div>
         </ScrollReveal>
       </div>
-    </section>
+    </GlidingCardSection>
   );
 }

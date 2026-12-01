@@ -3,7 +3,7 @@ import { motion } from 'motion/react';
 import { WEDDING_CONFIG } from '../data/weddingConfig';
 import { downloadWeddingIcs, getGoogleCalendarUrl } from '../utils/calendarAndMaps';
 import { BotanicalSprigDivider } from './BotanicalMotifs';
-import { EDITORIAL_EASE, ScrollReveal } from './ScrollReveal';
+import { EDITORIAL_EASE, GlidingCardSection, ScrollReveal } from './ScrollReveal';
 
 const WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 
@@ -31,10 +31,10 @@ export function WeddingCalendar() {
   const weddingDay = WEDDING_CONFIG.date.day; // 29
 
   return (
-    <section
+    <GlidingCardSection
       id="calendar"
-      aria-labelledby="calendar-heading"
-      className="py-16 sm:py-20 px-5 sm:px-8"
+      ariaLabelledBy="calendar-heading"
+      className="py-16 sm:py-20 px-5 sm:px-8 bg-[#FAF5F2] rounded-t-[28px] sm:rounded-t-[36px] border-t border-[#EADED9]/90 shadow-[0_-12px_32px_-22px_rgba(58,44,46,0.16)]"
     >
       <div className="mx-auto max-w-4xl">
         <ScrollReveal className="text-center">
@@ -180,6 +180,6 @@ export function WeddingCalendar() {
           </ScrollReveal>
         </div>
       </div>
-    </section>
+    </GlidingCardSection>
   );
 }
