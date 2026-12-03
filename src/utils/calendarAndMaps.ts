@@ -1,22 +1,14 @@
 import { WEDDING_CONFIG } from '../data/weddingConfig';
 
 /**
- * Detects Apple / iOS devices so map directions can open natively in Apple Maps on iOS
- * and Google Maps on Android or desktop browsers.
+ * Returns the venue's exact Google Maps link when provided, ensuring exact pin
+ * accuracy on both iOS and Android devices, with a query fallback.
  */
-export function isAppleDevice(): boolean {
-  if (typeof navigator === 'undefined') return false;
-  const ua = navigator.userAgent || '';
-  const platform = navigator.platform || '';
-  const isIOS = /iPad|iPhone|iPod/.test(ua) || (platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-  return isIOS;
-}
-
-export function getMapDirectionsUrl(query: string): string {
-  const encoded = encodeURIComponent(query);
-  if (isAppleDevice()) {
-    return `https://maps.apple.com/?q=${encoded}`;
+export function getMapDirectionsUrl(query: string, directUrl?: string): string {
+  if (directUrl) {
+    return directUrl;
   }
+  const encoded = encodeURIComponent(query);
   return `https://www.google.com/maps/search/?api=1&query=${encoded}`;
 }
 
@@ -33,8 +25,8 @@ export function downloadWeddingIcs(): void {
   const location = church ? `${church.name}, ${church.address}, ${church.cityRegion}` : '';
   const description = [
     `Join us as we celebrate the wedding of ${couple.partnerOne} & ${couple.partnerTwo}.`,
-    church ? `Church Ceremony (2:30 PM): ${church.name}, ${church.address}, ${church.cityRegion}` : '',
-    reception ? `Reception (4:15 PM): ${reception.name}, ${reception.address}, ${reception.cityRegion}` : '',
+    church ? `Church Ceremony (3:00 PM): ${church.name} — ${church.mapUrl}` : '',
+    reception ? `Reception (6:30 PM): ${reception.name} — ${reception.mapUrl}` : '',
   ]
     .filter(Boolean)
     .join('\\n');
@@ -46,10 +38,10 @@ export function downloadWeddingIcs(): void {
     'CALSCALE:GREGORIAN',
     'METHOD:PUBLISH',
     'BEGIN:VEVENT',
-    'UID:wedding-2026-12-29@invitation',
-    'DTSTAMP:20261125T120000Z',
-    'DTSTART:20261229T143000',
-    'DTEND:20261229T230000',
+    'UID:ashik-teresa-wedding-2026-12-29@invitation',
+    'DTSTAMP:20261203T120000Z',
+    'DTSTART:20261229T150000',
+    'DTEND:20261229T223000',
     `SUMMARY:${summary}`,
     `LOCATION:${location}`,
     `DESCRIPTION:${description}`,
@@ -82,7 +74,7 @@ export function getGoogleCalendarUrl(): string {
     church ? `${church.name}, ${church.address}, ${church.cityRegion}` : ''
   );
   const details = encodeURIComponent(
-    `Church Ceremony (2:30 PM): ${church?.name} - ${church?.address}\nReception (4:15 PM): ${reception?.name} - ${reception?.address}`
+    `Church Ceremony (3:00 PM): ${church?.name} (${church?.mapUrl})\nReception (6:30 PM): ${reception?.name} (${reception?.mapUrl})`
   );
-  return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=20261229T143000/20261229T230000&details=${details}&location=${location}`;
+  return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=20261229T150000/20261229T223000&details=${details}&location=${location}`;
 }

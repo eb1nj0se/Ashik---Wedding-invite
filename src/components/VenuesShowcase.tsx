@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Car, Check, Copy, MapPin, Navigation } from 'lucide-react';
+import { Check, Copy, MapPin, Navigation } from 'lucide-react';
 import { motion } from 'motion/react';
 import { WEDDING_CONFIG, type VenueInfo } from '../data/weddingConfig';
 import { getMapDirectionsUrl } from '../utils/calendarAndMaps';
@@ -50,23 +50,23 @@ export function VenuesShowcase() {
     <GlidingCardSection
       id="venues"
       ariaLabelledBy="venues-heading"
-      className="py-16 sm:py-20 px-5 sm:px-8 bg-[#FAF5F2] rounded-t-[28px] sm:rounded-t-[36px] border-t border-[#EADED9]/90 shadow-[0_-12px_32px_-22px_rgba(58,44,46,0.16)]"
+      className="py-16 sm:py-20 px-5 sm:px-8 bg-[#F5ECE6] rounded-t-[28px] sm:rounded-t-[36px] border-t border-[#E6D7D1] shadow-[0_-12px_32px_-22px_rgba(51,34,38,0.14)]"
     >
       <div className="mx-auto max-w-5xl">
         <ScrollReveal className="text-center">
-          <p className="text-xs font-medium tracking-[0.2em] text-[#8C646B]">
+          <p className="text-xs font-medium tracking-[0.2em] text-[#7A3543]">
             Where We Gather
           </p>
           <h2
             id="venues-heading"
-            className="mt-2 font-display text-3xl sm:text-4xl font-medium tracking-wide text-[#3A2C2E] [text-wrap:balance]"
+            className="mt-2 font-display text-3xl sm:text-4xl font-medium tracking-wide text-[#332226] [text-wrap:balance]"
           >
             Church &amp; Reception Venues
           </h2>
           <BotanicalSprigDivider className="mt-3" />
-          <p className="mt-4 mx-auto max-w-xl text-sm sm:text-base text-[#625053] leading-relaxed">
-            Our ceremony and evening reception take place just twelve minutes apart in
-            Meadowbrook. Explore each location and open turn-by-turn directions below.
+          <p className="mt-4 mx-auto max-w-xl text-sm sm:text-base text-[#5E494D] leading-relaxed">
+            Our church ceremony and evening reception are both hosted in Pudukkad,
+            Thrissur. Tap below to open direct Google Maps directions to either venue.
           </p>
 
           {/* Interactive venue filter control */}
@@ -90,10 +90,10 @@ export function VenuesShowcase() {
                   role="tab"
                   aria-selected={active}
                   onClick={() => setFilter(tab.id)}
-                  className={`min-h-[40px] rounded-full px-4 py-2 text-xs sm:text-sm font-medium transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8C646B] ${
+                  className={`min-h-[40px] rounded-full px-4 py-2 text-xs sm:text-sm font-medium transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7A3543] ${
                     active
-                      ? 'bg-[#8C646B] text-white'
-                      : 'text-[#5C4B4E] hover:text-[#3A2C2E]'
+                      ? 'bg-[#7A3543] text-white'
+                      : 'text-[#5C474B] hover:text-[#332226]'
                   }`}
                 >
                   {tab.label}
@@ -127,12 +127,12 @@ export function VenuesShowcase() {
                 }}
                 className="invitation-card-snap flex flex-col overflow-hidden rounded-2xl border border-[#E6D9D4] bg-[#FFFDFB]"
               >
-                <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#EFE4DF]">
+                <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#EFE4DF]">
                   <ResilientWeddingPhoto
                     src={venue.imageUrl}
                     alt={venue.imageAlt}
                     fallbackTitle={venue.name}
-                    className="h-full w-full object-cover transition-transform duration-700 ease-out hover:scale-[1.03]"
+                    className={`h-full w-full object-cover ${venue.imagePositionClass ?? 'object-center'} transition-transform duration-700 ease-out hover:scale-[1.03]`}
                   />
                   <div className="absolute inset-x-0 -bottom-px">
                     <CurvedWaveOverlay
@@ -143,43 +143,43 @@ export function VenuesShowcase() {
                 </div>
 
                 <div className="flex flex-1 flex-col px-6 pb-7 pt-2 sm:px-7">
-                  <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-medium text-[#8C646B]">
+                  <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-medium text-[#7A3543]">
                     <span>{venue.category}</span>
                   </div>
 
-                  <h3 className="mt-1.5 font-display text-2xl sm:text-3xl font-medium text-[#3A2C2E] leading-tight">
+                  <h3 className="mt-1.5 font-display text-2xl sm:text-3xl font-medium text-[#332226] leading-tight">
                     {venue.name}
                   </h3>
 
-                  <p className="mt-1 text-xs sm:text-sm font-medium text-[#7D6569] tabular-nums">
+                  <p className="mt-1 text-xs sm:text-sm font-medium text-[#7A5E63] tabular-nums">
                     {venue.timeRange}
                   </p>
 
-                  <div className="mt-4 flex items-start gap-2.5 text-sm text-[#4A3B3D]">
+                  <div className="mt-4 flex items-start gap-2.5 text-sm text-[#4A363A]">
                     <MapPin
-                      className="mt-0.5 h-4 w-4 shrink-0 text-[#8C646B]"
+                      className="mt-0.5 h-4 w-4 shrink-0 text-[#7A3543]"
                       aria-hidden="true"
                     />
                     <div>
-                      <p className="font-medium text-[#3A2C2E]">{venue.address}</p>
-                      <p className="text-[#6B585B]">{venue.cityRegion}</p>
+                      <p className="font-medium text-[#332226]">{venue.address}</p>
+                      <p className="text-[#6B5458]">{venue.cityRegion}</p>
                     </div>
                   </div>
 
-                  <p className="mt-4 text-sm leading-relaxed text-[#5C4B4E]">
+                  <p className="mt-4 text-sm leading-relaxed text-[#5C474B]">
                     {venue.note}
                   </p>
 
-                  <p className="mt-3 pt-3 border-t border-[#F0E6E2] text-xs leading-relaxed text-[#6E5B5E]">
+                  <p className="mt-3 pt-3 border-t border-[#F0E6E2] text-xs leading-relaxed text-[#6E565B]">
                     {venue.parkingDetail}
                   </p>
 
                   <div className="mt-6 pt-1 flex flex-col sm:flex-row gap-2.5">
                     <a
-                      href={getMapDirectionsUrl(venue.mapQuery)}
+                      href={getMapDirectionsUrl(venue.mapQuery, venue.mapUrl)}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="min-h-[44px] flex-1 inline-flex items-center justify-center gap-2 rounded-full bg-[#8C646B] px-5 py-2.5 text-sm font-medium text-white transition-colors duration-150 hover:bg-[#734E55] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8C646B] whitespace-nowrap shrink-0"
+                      className="min-h-[44px] flex-1 inline-flex items-center justify-center gap-2 rounded-full bg-[#7A3543] px-5 py-2.5 text-sm font-medium text-white transition-colors duration-150 hover:bg-[#612733] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7A3543] whitespace-nowrap shrink-0"
                     >
                       <Navigation className="w-4 h-4 shrink-0" aria-hidden="true" />
                       <span>View on Map</span>
@@ -188,7 +188,7 @@ export function VenuesShowcase() {
                     <button
                       type="button"
                       onClick={() => handleCopyAddress(venue)}
-                      className="min-h-[44px] inline-flex items-center justify-center gap-2 rounded-full border border-[#D8C7C1] bg-transparent px-4 py-2.5 text-sm font-medium text-[#3A2C2E] transition-colors duration-150 hover:border-[#8C646B] hover:text-[#8C646B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8C646B] whitespace-nowrap shrink-0 cursor-pointer"
+                      className="min-h-[44px] inline-flex items-center justify-center gap-2 rounded-full border border-[#D8C7C1] bg-transparent px-4 py-2.5 text-sm font-medium text-[#332226] transition-colors duration-150 hover:border-[#7A3543] hover:text-[#7A3543] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7A3543] whitespace-nowrap shrink-0 cursor-pointer"
                     >
                       {isCopied ? (
                         <>
@@ -208,22 +208,6 @@ export function VenuesShowcase() {
             );
           })}
         </div>
-
-        {/* Venue Travel & Logistics Bar */}
-        <ScrollReveal
-          delay={0.1}
-          className="mt-8 rounded-2xl border border-[#E6D9D4] bg-[#F6ECE8]/70 px-6 py-5 sm:px-8"
-        >
-          <div className="flex items-center gap-2.5 text-sm font-medium text-[#3A2C2E]">
-            <Car className="h-4 w-4 text-[#8C646B] shrink-0" aria-hidden="true" />
-            <span>Getting Between Church &amp; Reception</span>
-          </div>
-          <div className="mt-3 grid grid-cols-1 md:grid-cols-3 gap-3 md:gap-6 text-xs sm:text-sm text-[#5C4B4E] leading-relaxed">
-            <p>{WEDDING_CONFIG.travelSummary.distance}</p>
-            <p>{WEDDING_CONFIG.travelSummary.shuttle}</p>
-            <p>{WEDDING_CONFIG.travelSummary.parking}</p>
-          </div>
-        </ScrollReveal>
       </div>
     </GlidingCardSection>
   );

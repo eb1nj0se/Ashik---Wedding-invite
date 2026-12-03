@@ -34,16 +34,16 @@ export function WeddingCalendar() {
     <GlidingCardSection
       id="calendar"
       ariaLabelledBy="calendar-heading"
-      className="py-16 sm:py-20 px-5 sm:px-8 bg-[#FAF5F2] rounded-t-[28px] sm:rounded-t-[36px] border-t border-[#EADED9]/90 shadow-[0_-12px_32px_-22px_rgba(58,44,46,0.16)]"
+      className="py-16 sm:py-20 px-5 sm:px-8 bg-[#FBF7F2] rounded-t-[28px] sm:rounded-t-[36px] border-t border-[#EADED8]/90 shadow-[0_-12px_32px_-22px_rgba(51,34,38,0.14)]"
     >
       <div className="mx-auto max-w-4xl">
         <ScrollReveal className="text-center">
-          <p className="text-xs font-medium tracking-[0.2em] text-[#8C646B]">
+          <p className="text-xs font-medium tracking-[0.2em] text-[#7A3543]">
             Save the Date
           </p>
           <h2
             id="calendar-heading"
-            className="mt-2 font-display text-3xl sm:text-4xl font-medium tracking-wide text-[#3A2C2E] [text-wrap:balance]"
+            className="mt-2 font-display text-3xl sm:text-4xl font-medium tracking-wide text-[#332226] [text-wrap:balance]"
           >
             December 2026
           </h2>
@@ -55,13 +55,13 @@ export function WeddingCalendar() {
           <ScrollReveal
             delay={0.08}
             scale={0.98}
-            className="lg:col-span-7 rounded-2xl border border-[#E6D9D4] bg-[#FFFDFB] p-5 sm:p-7"
+            className="lg:col-span-7 rounded-2xl border border-[#E7DBD5] bg-[#FFFDFB] p-5 sm:p-7"
           >
             <div className="flex items-baseline justify-between pb-4 border-b border-[#EFE4E0]">
-              <span className="font-display text-2xl font-medium text-[#3A2C2E]">
+              <span className="font-display text-2xl font-medium text-[#332226]">
                 December
               </span>
-              <span className="text-sm font-medium text-[#7D6569] tabular-nums">
+              <span className="text-sm font-medium text-[#7A5E63] tabular-nums">
                 2026
               </span>
             </div>
@@ -70,7 +70,7 @@ export function WeddingCalendar() {
               {WEEKDAYS.map((weekday) => (
                 <div
                   key={weekday}
-                  className="py-1.5 text-[11px] sm:text-xs font-medium tracking-wide text-[#8A7377]"
+                  className="py-1.5 text-[11px] sm:text-xs font-medium tracking-wide text-[#8A6F74]"
                 >
                   {weekday}
                 </div>
@@ -99,7 +99,7 @@ export function WeddingCalendar() {
                           ease: EDITORIAL_EASE,
                         }}
                         aria-label="Tuesday, December 29, 2026 — Wedding Day"
-                        className="relative flex items-center justify-center w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-[#8C646B] text-white ring-2 ring-[#C5A276]/70 ring-offset-2 ring-offset-[#FFFDFB]"
+                        className="relative flex items-center justify-center w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-[#7A3543] text-white ring-2 ring-[#C5A276]/75 ring-offset-2 ring-offset-[#FFFDFB]"
                       >
                         <span className="text-sm font-semibold tabular-nums leading-none">
                           {day}
@@ -110,7 +110,7 @@ export function WeddingCalendar() {
                         />
                       </motion.div>
                     ) : (
-                      <span className="text-sm text-[#4A3B3D] tabular-nums">
+                      <span className="text-sm text-[#4A363A] tabular-nums">
                         {day}
                       </span>
                     )}
@@ -119,12 +119,12 @@ export function WeddingCalendar() {
               })}
             </div>
 
-            <div className="mt-5 pt-4 border-t border-[#EFE4E0] flex flex-wrap items-center justify-between gap-2 text-xs text-[#6B585B]">
+            <div className="mt-5 pt-4 border-t border-[#EFE4E0] flex flex-wrap items-center justify-between gap-2 text-xs text-[#6B5458]">
               <span className="inline-flex items-center gap-2">
-                <span className="w-2.5 h-2.5 rounded-full bg-[#8C646B]" aria-hidden="true" />
+                <span className="w-2.5 h-2.5 rounded-full bg-[#7A3543]" aria-hidden="true" />
                 <span>29 Dec 2026 · Wedding Celebration</span>
               </span>
-              <span className="tabular-nums">2:30 PM – 11:00 PM</span>
+              <span className="tabular-nums">3:00 PM onwards</span>
             </div>
           </ScrollReveal>
 
@@ -133,28 +133,25 @@ export function WeddingCalendar() {
             delay={0.16}
             className="lg:col-span-5 flex flex-col items-center lg:items-start text-center lg:text-left"
           >
-            <p className="font-display text-3xl sm:text-4xl italic text-[#8C646B] leading-snug">
+            <p className="font-display text-3xl sm:text-4xl italic text-[#7A3543] leading-snug">
               Tuesday, the 29th of December
             </p>
-            <p className="mt-3 text-sm sm:text-base leading-relaxed text-[#5C4B4E]">
-              Our ceremony begins promptly at{' '}
-              <span className="font-medium text-[#3A2C2E] tabular-nums">2:30 PM</span> at
-              St. Catherine’s Historic Chapel, followed by an evening reception at Villa
-              Aurelia Lakeside Pavilion.
+            <p className="mt-3 text-sm sm:text-base leading-relaxed text-[#5C474B]">
+              Our wedding ceremony begins at{' '}
+              <span className="font-medium text-[#332226] tabular-nums">3:00 PM</span> at
+              St. Antony’s Church, Pudukkad, followed by our evening reception at{' '}
+              <span className="font-medium text-[#332226] tabular-nums">6:30 PM</span> at
+              The Theatre by CG.
             </p>
 
-            <div className="mt-6 w-full space-y-3 border-t border-[#E8DCD7] pt-5 text-sm text-[#5C4B4E]">
+            <div className="mt-6 w-full space-y-3 border-t border-[#E8DCD7] pt-5 text-sm text-[#5C474B]">
               <div className="flex items-center justify-between gap-4">
-                <span className="text-[#7D6569]">Church Ceremony</span>
-                <span className="font-medium text-[#3A2C2E] tabular-nums">2:30 PM</span>
+                <span className="text-[#7A5E63]">Church Ceremony</span>
+                <span className="font-medium text-[#332226] tabular-nums">3:00 PM</span>
               </div>
               <div className="flex items-center justify-between gap-4">
-                <span className="text-[#7D6569]">Cocktail Hour</span>
-                <span className="font-medium text-[#3A2C2E] tabular-nums">4:15 PM</span>
-              </div>
-              <div className="flex items-center justify-between gap-4">
-                <span className="text-[#7D6569]">Grand Reception</span>
-                <span className="font-medium text-[#3A2C2E] tabular-nums">5:30 PM</span>
+                <span className="text-[#7A5E63]">Wedding Reception</span>
+                <span className="font-medium text-[#332226] tabular-nums">6:30 PM</span>
               </div>
             </div>
 
@@ -162,7 +159,7 @@ export function WeddingCalendar() {
               <button
                 type="button"
                 onClick={downloadWeddingIcs}
-                className="min-h-[44px] inline-flex items-center justify-center gap-2 rounded-full bg-[#8C646B] px-5 py-2.5 text-sm font-medium text-white transition-colors duration-150 hover:bg-[#734E55] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8C646B] whitespace-nowrap shrink-0 cursor-pointer"
+                className="min-h-[44px] inline-flex items-center justify-center gap-2 rounded-full bg-[#7A3543] px-5 py-2.5 text-sm font-medium text-white transition-colors duration-150 hover:bg-[#612733] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7A3543] whitespace-nowrap shrink-0 cursor-pointer"
               >
                 <CalendarPlus className="w-4 h-4 shrink-0" aria-hidden="true" />
                 <span>Add to iOS Calendar</span>
@@ -171,7 +168,7 @@ export function WeddingCalendar() {
                 href={getGoogleCalendarUrl()}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="min-h-[44px] inline-flex items-center justify-center gap-2 rounded-full border border-[#D4C1BA] bg-[#FFFDFB] px-5 py-2.5 text-sm font-medium text-[#3A2C2E] transition-colors duration-150 hover:border-[#8C646B] hover:text-[#8C646B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8C646B] whitespace-nowrap shrink-0"
+                className="min-h-[44px] inline-flex items-center justify-center gap-2 rounded-full border border-[#D4C1BA] bg-[#FFFDFB] px-5 py-2.5 text-sm font-medium text-[#332226] transition-colors duration-150 hover:border-[#7A3543] hover:text-[#7A3543] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7A3543] whitespace-nowrap shrink-0"
               >
                 <span>Google Calendar</span>
                 <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />

@@ -150,7 +150,7 @@ export function ScrollProgressBar() {
     <motion.div
       aria-hidden="true"
       style={{ scaleX }}
-      className="h-[2px] w-full origin-left bg-gradient-to-r from-[#C5A276]/70 via-[#8C646B] to-[#C5A276]"
+      className="h-[2px] w-full origin-left bg-gradient-to-r from-[#C5A276]/75 via-[#7A3543] to-[#C5A276]"
     />
   );
 }

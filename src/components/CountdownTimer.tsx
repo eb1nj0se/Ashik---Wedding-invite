@@ -48,10 +48,10 @@ export function CountdownTimer() {
   if (remaining.isFinished) {
     return (
       <div className="mt-6 rounded-xl border border-[#E5D7D2] bg-[#FFFDFB] px-5 py-4 text-center">
-        <p className="font-display text-2xl italic text-[#8C646B]">
+        <p className="font-display text-2xl italic text-[#7A3543]">
           Today is our wedding day
         </p>
-        <p className="mt-1 text-sm text-[#6B585B]">
+        <p className="mt-1 text-sm text-[#6B5458]">
           We are so joyful to celebrate with you.
         </p>
       </div>
@@ -67,7 +67,7 @@ export function CountdownTimer() {
 
   return (
     <div className="mt-7 w-full max-w-sm mx-auto" aria-label="Countdown to wedding day">
-      <p className="text-center text-xs font-medium tracking-[0.18em] text-[#6B585B] mb-3">
+      <p className="text-center text-xs font-medium tracking-[0.18em] text-[#6B5458] mb-3">
         Counting Down to the Ceremony
       </p>
       <div className="grid grid-cols-4 gap-2.5 sm:gap-3">
@@ -83,10 +83,10 @@ export function CountdownTimer() {
             }}
             className="flex flex-col items-center justify-center rounded-xl border border-[#E4D5CF] bg-[#FFFDFB] py-3 px-1.5"
           >
-            <span className="font-display text-2xl sm:text-3xl font-medium leading-none text-[#3A2C2E] tabular-nums">
+            <span className="font-display text-2xl sm:text-3xl font-medium leading-none text-[#332226] tabular-nums">
               {unit.value}
             </span>
-            <span className="mt-1.5 text-[11px] font-medium tracking-[0.08em] text-[#7D6569]">
+            <span className="mt-1.5 text-[11px] font-medium tracking-[0.08em] text-[#7A5E63]">
               {unit.label}
             </span>
           </motion.div>
