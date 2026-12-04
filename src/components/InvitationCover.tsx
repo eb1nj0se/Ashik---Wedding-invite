@@ -23,7 +23,7 @@ export function InvitationCover({
       transition={{ duration: 0.72, ease: EDITORIAL_EASE }}
       role="dialog"
       aria-modal="true"
-      aria-label="Open Ashik and Teresa wedding invitation"
+      aria-label={`Open Dr. ${couple.partnerOne} and Dr. ${couple.partnerTwo} wedding invitation`}
       className="fixed inset-0 z-50 flex min-h-[100dvh] items-center justify-center overflow-hidden bg-[#FBF7F2] px-5 py-8 paper-grain"
     >
       {/* Soft watercolor corner botanicals */}
@@ -56,13 +56,13 @@ export function InvitationCover({
           </p>
 
           <h1 className="mt-4 font-display text-4xl sm:text-5xl font-normal tracking-[0.05em] text-[#332226] leading-[1.08]">
-            <span className="block">{couple.partnerOne}</span>
+            <span className="block">Dr. {couple.partnerOne}</span>
             <span className="my-1.5 flex items-center justify-center gap-3.5">
               <span aria-hidden="true" className="h-px w-10 bg-[#C5A276]/80" />
               <span className="font-display text-2xl italic text-[#7A3543]">and</span>
               <span aria-hidden="true" className="h-px w-10 bg-[#C5A276]/80" />
             </span>
-            <span className="block">{couple.partnerTwo}</span>
+            <span className="block">Dr. {couple.partnerTwo}</span>
           </h1>
 
           <BotanicalSprigDivider className="mt-4" />
